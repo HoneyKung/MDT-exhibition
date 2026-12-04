@@ -120,7 +120,17 @@
       "refs": [
         "mdt-07"
       ],
-      "files": []
+      "files": [],
+      "links": [
+        [
+          "ref 1 (Facebook)",
+          "https://www.facebook.com/share/1EG2g6ednP/"
+        ],
+        [
+          "ref 2 (Facebook)",
+          "https://www.facebook.com/share/p/1EAt6NME4C/"
+        ]
+      ]
     },
     {
       "id": "ART-02",
@@ -252,7 +262,17 @@
       "from": "แคนวา MDT · ตารางชิ้นงาน",
       "refs": [],
       "files": [],
-      "scope": "mdt"
+      "scope": "mdt",
+      "links": [
+        [
+          "ref 1 (Facebook)",
+          "https://www.facebook.com/share/1EG2g6ednP/"
+        ],
+        [
+          "ref 2 (Facebook)",
+          "https://www.facebook.com/share/p/1EAt6NME4C/"
+        ]
+      ]
     },
     {
       "id": "ART-10",
@@ -303,7 +323,17 @@
       "from": "ประชุม 4 ธ.ค. (ฝ่ายสถานที่ขอ) · แคนวา MDT · ตารางชิ้นงาน",
       "refs": [],
       "files": [],
-      "scope": "mdt"
+      "scope": "mdt",
+      "links": [
+        [
+          "ref 1 (Facebook)",
+          "https://www.facebook.com/share/1EG2g6ednP/"
+        ],
+        [
+          "ref 2 (Facebook)",
+          "https://www.facebook.com/share/p/1EAt6NME4C/"
+        ]
+      ]
     },
     {
       "id": "ART-13",
@@ -337,7 +367,21 @@
       "from": "แคนวา MDT · ตารางชิ้นงาน",
       "refs": [],
       "files": [],
-      "scope": "mdt"
+      "scope": "mdt",
+      "links": [
+        [
+          "ref 1 (Facebook)",
+          "https://www.facebook.com/share/1E5nptQJUn/"
+        ],
+        [
+          "ref 2 (Facebook)",
+          "https://www.facebook.com/share/1EG2g6ednP/"
+        ],
+        [
+          "ref 3 (Facebook)",
+          "https://www.facebook.com/share/p/1JciJ7xppy/"
+        ]
+      ]
     },
     {
       "id": "ART-15",
@@ -353,7 +397,21 @@
       "from": "แคนวา MDT · ตารางชิ้นงาน",
       "refs": [],
       "files": [],
-      "scope": "mdt"
+      "scope": "mdt",
+      "links": [
+        [
+          "ref 1 (Facebook)",
+          "https://www.facebook.com/share/1E5nptQJUn/"
+        ],
+        [
+          "ref 2 (Facebook)",
+          "https://www.facebook.com/share/1EG2g6ednP/"
+        ],
+        [
+          "ref 3 (Facebook)",
+          "https://www.facebook.com/share/p/1JciJ7xppy/"
+        ]
+      ]
     },
     {
       "id": "ART-16",
@@ -370,7 +428,21 @@
       "from": "แคนวา MDT · ตารางชิ้นงาน",
       "refs": [],
       "files": [],
-      "scope": "mdt"
+      "scope": "mdt",
+      "links": [
+        [
+          "ref 1 (Facebook)",
+          "https://www.facebook.com/share/p/1NsjfP27ou/"
+        ],
+        [
+          "ref 2 (Facebook)",
+          "https://www.facebook.com/share/p/1Vbtu2VWP4/"
+        ],
+        [
+          "ref 3 (Facebook)",
+          "https://www.facebook.com/share/p/196r9d4CsM/"
+        ]
+      ]
     },
     {
       "id": "ART-17",
@@ -387,7 +459,21 @@
       "from": "แคนวา MDT · ตารางชิ้นงาน",
       "refs": [],
       "files": [],
-      "scope": "mdt"
+      "scope": "mdt",
+      "links": [
+        [
+          "ref 1 (Facebook)",
+          "https://www.facebook.com/share/p/1NsjfP27ou/"
+        ],
+        [
+          "ref 2 (Facebook)",
+          "https://www.facebook.com/share/p/1Vbtu2VWP4/"
+        ],
+        [
+          "ref 3 (Facebook)",
+          "https://www.facebook.com/share/p/196r9d4CsM/"
+        ]
+      ]
     },
     {
       "id": "ART-18",
@@ -404,7 +490,21 @@
       "from": "แคนวา MDT · ตารางชิ้นงาน",
       "refs": [],
       "files": [],
-      "scope": "mdt"
+      "scope": "mdt",
+      "links": [
+        [
+          "ref 1 (Facebook)",
+          "https://www.facebook.com/share/p/191q3W77g3/"
+        ],
+        [
+          "ref 2 (Facebook)",
+          "https://www.facebook.com/share/p/1EZuxMy7wJ/"
+        ],
+        [
+          "ref 3 (Facebook)",
+          "https://www.facebook.com/share/p/1JEpNeDLZF/"
+        ]
+      ]
     },
     {
       "id": "ART-19",
@@ -421,7 +521,21 @@
       "from": "แคนวา MDT · ตารางชิ้นงาน",
       "refs": [],
       "files": [],
-      "scope": "mdt"
+      "scope": "mdt",
+      "links": [
+        [
+          "ref 1 (Facebook)",
+          "https://www.facebook.com/share/p/191q3W77g3/"
+        ],
+        [
+          "ref 2 (Facebook)",
+          "https://www.facebook.com/share/p/1EZuxMy7wJ/"
+        ],
+        [
+          "ref 3 (Facebook)",
+          "https://www.facebook.com/share/p/1JEpNeDLZF/"
+        ]
+      ]
     },
     {
       "id": "ART-20",
@@ -438,7 +552,17 @@
       "from": "แคนวา MDT · ตารางชิ้นงาน",
       "refs": [],
       "files": [],
-      "scope": "mdt"
+      "scope": "mdt",
+      "links": [
+        [
+          "ref 1 (Facebook)",
+          "https://www.facebook.com/share/p/1A3o4JkHBK/"
+        ],
+        [
+          "ref 2 (Facebook)",
+          "https://www.facebook.com/share/p/1DPVCxB2Kn/"
+        ]
+      ]
     },
     {
       "id": "ART-21",
@@ -455,7 +579,17 @@
       "from": "แคนวา MDT · ตารางชิ้นงาน",
       "refs": [],
       "files": [],
-      "scope": "mdt"
+      "scope": "mdt",
+      "links": [
+        [
+          "ref 1 (Facebook)",
+          "https://www.facebook.com/share/p/1A3o4JkHBK/"
+        ],
+        [
+          "ref 2 (Facebook)",
+          "https://www.facebook.com/share/p/1DPVCxB2Kn/"
+        ]
+      ]
     },
     {
       "id": "ART-22",
