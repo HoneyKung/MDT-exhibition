@@ -109,7 +109,7 @@ select.f{border:1.5px solid var(--line);background:var(--panel);border-radius:2p
 .tc .cat::before{content:"";display:inline-block;width:8px;height:8px;background:var(--cc,var(--faint));margin-right:6px}
 .tc .urg{display:block;margin-bottom:2px}
 .tc[draggable=true]{cursor:grab}
-.stamp{position:absolute;right:8px;top:6px;transform:rotate(-7deg);border:2px solid var(--stamp);color:var(--stamp);font:800 11px Archivo,sans-serif;padding:1px 6px;border-radius:3px;background:var(--panel)}
+.stamp{display:inline-block;margin:0 0 6px;transform:rotate(-4deg);border:2px solid var(--stamp);color:var(--stamp);font:800 11px Archivo,sans-serif;padding:1px 6px;border-radius:3px;background:var(--panel)}
 .tbl{width:100%;border-collapse:collapse}
 .tbl th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:9px 12px;border-bottom:1.5px solid var(--line);white-space:nowrap}
 .tbl td{padding:10px 12px;border-top:1.5px solid var(--soft);vertical-align:middle}
@@ -196,6 +196,8 @@ dialog::backdrop{background:rgba(16,19,26,.5)}
 .rows .r .t small{display:block;font-weight:400;font-size:13.5px;color:var(--mute)}
 .grid2 .sec-t,.person .sec-t{border-bottom:0;padding-bottom:0}
 @media(max-width:900px){.ov{grid-template-columns:1fr}.pleg{grid-column:1}}
+.gtag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--acc);border:1.5px solid var(--acc);padding:0 6px;border-radius:2px;margin:0 6px 4px 0}
+.tc .gtag{margin-bottom:6px}
 .mth{display:none}
 .savebar{display:none;align-items:center;gap:8px;font-size:14px;font-weight:600;background:var(--tape);color:#10131a;border:1.5px solid #10131a;border-radius:2px;padding:4px 6px 4px 12px}
 .savebar.on{display:inline-flex}
@@ -253,7 +255,7 @@ const ICON={
 };
 const PAGES=[['overview','ภาพรวม'],['tasks','งาน'],['team','ทีมและหน้าที่'],['meetings','ประชุม'],['files','ผลงาน'],['themes','ธีมและลิงก์']];
 
-let D=null,view='board',fPerson='all',fCat='all',q='',dirty=false,openId=null;
+let D=null,view='board',fScope='all',fPerson='all',fCat='all',q='',dirty=false,openId=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const token=()=>{try{return localStorage.getItem('gh_token')||''}catch(e){return ''}};
@@ -275,9 +277,10 @@ function avs(ids){if(ids.length===D.people.length)return '<span class="cat">ท�
 const whoText=ids=>ids.length===D.people.length?'ทั้งทีม':ids.map(i=>P(i)?.name).join(' · ');
 const catName=id=>D.categories.find(c=>c.id===id)?.name||'';
 const stName=s=>ST.find(x=>x[0]===s)?.[1]||s;
+const scopeTag=t=>t.scope==='central'?'<span class="gtag">งานกลาง</span>':'';
 const stChip=s=>`<span class="st ${esc(s)}">${esc(stName(s))}</span>`;
 function sortByDue(a,b){if(!!a.urgent!==!!b.urgent)return a.urgent?-1:1;if(!a.due&&!b.due)return 0;if(!a.due)return 1;if(!b.due)return -1;return a.due<b.due?-1:1}
-function filtered(){return D.tasks.filter(t=>(fPerson==='all'||t.who.includes(fPerson))&&(fCat==='all'||t.cat===fCat)&&(!q||(t.title+t.desc).toLowerCase().includes(q.toLowerCase())))}
+function filtered(){return D.tasks.filter(t=>(fScope==='all'||t.scope===fScope)&&(fPerson==='all'||t.who.includes(fPerson))&&(fCat==='all'||t.cat===fCat)&&(!q||(t.title+t.desc).toLowerCase().includes(q.toLowerCase())))}
 
 function nav(){const cur=(location.hash||'#overview').slice(1);const open=D.tasks.filter(t=>t.status!=='done').length;
  $('#nav').innerHTML=PAGES.map(([id,n])=>`<a href="#${id}" class="${cur===id?'on':''}">${ICON[id]}<span>${esc(n)}</span>${id==='tasks'?`<span class="c">${open}</span>`:''}</a>`).join('');
@@ -285,7 +288,7 @@ function nav(){const cur=(location.hash||'#overview').slice(1);const open=D.task
  $('#auth').innerHTML=`<button class="btn" data-a="theme" style="margin-bottom:6px">${th==='dark'?'ธีมสว่าง':'ธีมมืด'}</button>`+(canEdit()?`เข้าระบบแก้ไขอยู่<button class="btn" data-a="logout">ออกจากระบบแก้ไข</button>`:`ดูได้อย่างเดียว<button class="btn" data-a="login">เข้าระบบแก้ไข (เฮด)</button>`)}
 
 function top(title,extra=''){return `<div class="top"><h1>${esc(title)}</h1><button class="btn mth" data-a="theme" aria-label="สลับธีม">${curTheme()==='dark'?'☀':'☾'}</button><span class="savebar ${dirty?'on':''}" id="savebar">มีการแก้ที่ยังไม่บันทึก <button class="btn pri" data-a="save">บันทึก</button></span>${extra}</div>`}
-function rowT(t){return `<div class="r" data-open="${esc(t.id)}"><span class="t">${esc(t.title)}<small>${esc(whoText(t.who))}${t.status!=='todo'?' · '+esc(stName(t.status)):''}</small></span>${dueHtml(t)}</div>`}
+function rowT(t){return `<div class="r" data-open="${esc(t.id)}"><span class="t">${esc(t.title)}<small>${t.scope==='central'?'งานกลาง · ':''}${esc(whoText(t.who))}${t.status!=='todo'?' · '+esc(stName(t.status)):''}</small></span>${dueHtml(t)}</div>`}
 
 /* pages */
 function pOverview(){const T=D.tasks,N=T.length,c=s=>T.filter(t=>t.status===s).length;
@@ -298,14 +301,14 @@ function pOverview(){const T=D.tasks,N=T.length,c=s=>T.filter(t=>t.status===s).l
   <div><div class="sec-t">ใกล้กำหนดส่ง</div><div class="rows">${next.length?next.map(rowT).join(''):'<div class="empty">ไม่มีงานที่มีกำหนดส่ง</div>'}</div></div>
  </div>`}
 
-function filters(){return `<input class="search" id="q" placeholder="ค้นหางาน" value="${esc(q)}">
+function filters(){return `<div class="seg">${[['all','ทั้งหมด'],['mdt','งาน MDT'],['central','งานกลาง']].map(([k,n])=>`<button data-scope="${k}" class="${fScope===k?'on':''}">${n}</button>`).join('')}</div><input class="search" id="q" placeholder="ค้นหางาน" value="${esc(q)}">
  <select class="f" id="fp"><option value="all">ทุกคน</option>${D.people.map(p=>`<option value="${p.id}" ${fPerson===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>
  <select class="f" id="fc"><option value="all">ทุกหมวด</option>${D.categories.map(c=>`<option value="${c.id}" ${fCat===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
  <div class="seg"><button data-view="board" class="${view==='board'?'on':''}">บอร์ด</button><button data-view="list" class="${view==='list'?'on':''}">รายการ</button></div>`}
 function pTasks(){const T=filtered();let body;
  if(view==='board'){body=`<div class="board">${ST.map(([s,n,en])=>{const L=T.filter(t=>t.status===s).sort(sortByDue);
-  return `<div class="col" data-col="${s}"><h3>${stChip(s)}<span class="n">${L.length}</span></h3>${L.map(t=>`<div class="tc ${t.urgent&&s!=='done'?'u':''}" style="--cc:${CATC[t.cat]||'#777'}" data-open="${esc(t.id)}" ${canEdit()?'draggable="true"':''} data-id="${esc(t.id)}">${s==='done'?'<span class="stamp">READY FOR EXPORT</span>':''}${t.urgent&&s!=='done'?'<span class="urg">ทำก่อน</span>':''}<div class="ttl">${esc(t.title)}</div><div class="meta"><span class="cat">${esc(catName(t.cat))}</span>${t.due?dueHtml(t):''}${avs(t.who)}</div></div>`).join('')}</div>`}).join('')}</div>`}
- else{body=`<div class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>งาน</th><th>สถานะ</th><th>คนทำ</th><th>ส่ง</th><th class="hm">หมวด</th></tr></thead><tbody>${T.sort(sortByDue).map(t=>`<tr data-open="${esc(t.id)}"><td><div class="t">${esc(t.title)}${t.urgent&&t.status!=='done'?' <span class="urg">ทำก่อน</span>':''}</div></td><td>${stChip(t.status)}</td><td>${esc(whoText(t.who))}</td><td>${dueHtml(t)}</td><td class="hm"><span class="cat">${esc(catName(t.cat))}</span></td></tr>`).join('')||'<tr><td colspan="5" class="empty">ไม่พบงาน</td></tr>'}</tbody></table></div>`}
+  return `<div class="col" data-col="${s}"><h3>${stChip(s)}<span class="n">${L.length}</span></h3>${L.map(t=>`<div class="tc ${t.urgent&&s!=='done'?'u':''}" style="--cc:${CATC[t.cat]||'#777'}" data-open="${esc(t.id)}" ${canEdit()?'draggable="true"':''} data-id="${esc(t.id)}">${s==='done'?'<span class="stamp">READY FOR EXPORT</span>':''}${scopeTag(t)}${t.urgent&&s!=='done'?'<span class="urg">ทำก่อน</span>':''}<div class="ttl">${esc(t.title)}</div><div class="meta">${t.scope=='central'?'':`<span class="cat">${esc(catName(t.cat))}</span>`}${t.due?dueHtml(t):''}${avs(t.who)}</div></div>`).join('')}</div>`}).join('')}</div>`}
+ else{body=`<div class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>งาน</th><th>สถานะ</th><th>คนทำ</th><th>ส่ง</th><th class="hm">หมวด</th></tr></thead><tbody>${T.sort(sortByDue).map(t=>`<tr data-open="${esc(t.id)}"><td>${scopeTag(t)}<div class="t">${esc(t.title)}${t.urgent&&t.status!=='done'?' <span class="urg">ทำก่อน</span>':''}</div></td><td>${stChip(t.status)}</td><td>${esc(whoText(t.who))}</td><td>${dueHtml(t)}</td><td class="hm"><span class="cat">${esc(catName(t.cat))}</span></td></tr>`).join('')||'<tr><td colspan="5" class="empty">ไม่พบงาน</td></tr>'}</tbody></table></div>`}
  return top('งาน',filters())+body}
 
 function pTeam(){return top('ทีมและหน้าที่')+`<div class="people">${D.people.map(p=>{const my=D.tasks.filter(t=>t.who.includes(p.id)).sort((a,b)=>(a.status==='done')-(b.status==='done')||sortByDue(a,b));
@@ -339,6 +342,7 @@ function drawer(id){const t=D.tasks.find(x=>x.id===id);if(!t)return;openId=id;co
   <span class="k">คนทำ</span><span class="who">${e?D.people.map(p=>`<button data-who="${p.id}" class="${t.who.includes(p.id)?'on':''}">${av(p.id)}${esc(p.name)}</button>`).join(''):t.who.map(i=>`<span>${av(i)}${esc(P(i)?.name)}</span>`).join('')}</span>
   <span class="k">กำหนดส่ง</span><span>${e?`<input type="date" data-f="due" value="${esc(t.due||'')}">`:dueHtml(t)}</span>
   ${t.spec?`<span class="k">ขนาด</span><span>${esc(t.spec)}</span>`:''}
+  <span class="k">เป็นงานของ</span><span>${t.scope==='central'?'งานกลาง ทำร่วมกับ MDA และ MMD':'งานของ MDT'}</span>
   <span class="k">ที่มา</span><span>${esc(t.from||'-')}</span>
  </div>
  <div class="blk"><h4>ต้องทำอะไร</h4><p>${esc(t.desc)}</p></div>
@@ -382,6 +386,7 @@ document.addEventListener('click',e=>{
  const img=e.target.closest('[data-img]');if(img){const lb=$('#lb');lb.querySelector('img').src=img.dataset.img;lb.querySelector('p').textContent=img.dataset.cap;lb.showModal();return}
  if(e.target.closest('#lb button')||e.target.id==='lb'){$('#lb').close();return}
  const w=e.target.closest('[data-who]');if(w&&openId){const t=D.tasks.find(x=>x.id===openId),id=w.dataset.who;change(openId,{who:t.who.includes(id)?t.who.filter(x=>x!==id):[...t.who,id]});return}
+ const sc=e.target.closest('[data-scope]');if(sc){fScope=sc.dataset.scope;render();return}
  const v=e.target.closest('[data-view]');if(v){view=v.dataset.view;try{localStorage.setItem('view',view)}catch(x){}render();return}
  const pr=e.target.closest('[data-person]');if(pr){location.hash='team';setTimeout(()=>document.getElementById('person-'+pr.dataset.person)?.scrollIntoView({behavior:'smooth'}),50);return}
  const o=e.target.closest('[data-open]');if(o){drawer(o.dataset.open);return}
