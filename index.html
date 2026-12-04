@@ -59,7 +59,7 @@ select.f{border:1.5px solid var(--line);background:var(--panel);border-radius:2p
 .st.check{background:var(--s-check);color:var(--s-check-i);border-color:var(--s-check)}
 .st.done{background:var(--s-done);color:var(--s-done-i);border-color:var(--s-done)}
 .cat{font-size:13px;color:var(--mute);white-space:nowrap}
-.urg{font-size:13px;color:var(--urgent);font-weight:700;white-space:nowrap}
+.urg{font-size:13px;color:var(--acc);font-weight:600;white-space:nowrap}
 .due{font-size:13.5px;color:var(--mute);white-space:nowrap}
 .due.late{color:var(--urgent);font-weight:700}.due.soon{color:var(--ink);font-weight:700}
 .av{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:11px;font-weight:700;color:#fff;border:2px solid var(--panel);margin-left:-6px}
@@ -294,7 +294,7 @@ function pOverview(){const T=D.tasks,N=T.length,c=s=>T.filter(t=>t.status===s).l
  const s=D.project,dte=Math.round((pd(s.eventStart)-today())/864e5);
  const prog=`<div class="ov"><div class="ovn"><b>${c('done')}</b><span>จาก ${N} งานเสร็จแล้ว</span></div><div class="pbar">${ST.map(([k])=>`<i class="${k}" style="flex:${c(k)}"></i>`).join('')}</div><div class="pleg">${ST.map(([k,th])=>`<a href="#tasks"><i class="${k}"></i>${th} ${c(k)}</a>`).join('')}</div></div>`;
  return top('ภาพรวม',`<div class="count"><b>${dte}</b>วันถึงวันงาน</div>`)+prog+`<div class="grid2">
-  <div><div class="sec-t">ต้องทำก่อน</div><div class="rows">${urgent.length?urgent.map(rowT).join(''):'<div class="empty">ไม่มีงานด่วน</div>'}</div></div>
+  <div><div class="sec-t">ต้องทำก่อน</div><div class="rows">${urgent.length?urgent.map(rowT).join(''):'<div class="empty">ไม่มีงานที่ต้องทำก่อน</div>'}</div></div>
   <div><div class="sec-t">ใกล้กำหนดส่ง</div><div class="rows">${next.length?next.map(rowT).join(''):'<div class="empty">ไม่มีงานที่มีกำหนดส่ง</div>'}</div></div>
  </div>`}
 
@@ -304,8 +304,8 @@ function filters(){return `<input class="search" id="q" placeholder="ค้น�
  <div class="seg"><button data-view="board" class="${view==='board'?'on':''}">บอร์ด</button><button data-view="list" class="${view==='list'?'on':''}">รายการ</button></div>`}
 function pTasks(){const T=filtered();let body;
  if(view==='board'){body=`<div class="board">${ST.map(([s,n,en])=>{const L=T.filter(t=>t.status===s).sort(sortByDue);
-  return `<div class="col" data-col="${s}"><h3>${stChip(s)}<span class="n">${L.length}</span></h3>${L.map(t=>`<div class="tc ${t.urgent&&s!=='done'?'u':''}" style="--cc:${CATC[t.cat]||'#777'}" data-open="${esc(t.id)}" ${canEdit()?'draggable="true"':''} data-id="${esc(t.id)}">${s==='done'?'<span class="stamp">READY FOR EXPORT</span>':''}${t.urgent&&s!=='done'?'<span class="urg">ด่วน</span>':''}<div class="ttl">${esc(t.title)}</div><div class="meta"><span class="cat">${esc(catName(t.cat))}</span>${t.due?dueHtml(t):''}${avs(t.who)}</div></div>`).join('')}</div>`}).join('')}</div>`}
- else{body=`<div class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>งาน</th><th>สถานะ</th><th>คนทำ</th><th>ส่ง</th><th class="hm">หมวด</th></tr></thead><tbody>${T.sort(sortByDue).map(t=>`<tr data-open="${esc(t.id)}"><td><div class="t">${esc(t.title)}${t.urgent&&t.status!=='done'?' <span class="urg">ด่วน</span>':''}</div></td><td>${stChip(t.status)}</td><td>${esc(whoText(t.who))}</td><td>${dueHtml(t)}</td><td class="hm"><span class="cat">${esc(catName(t.cat))}</span></td></tr>`).join('')||'<tr><td colspan="5" class="empty">ไม่พบงาน</td></tr>'}</tbody></table></div>`}
+  return `<div class="col" data-col="${s}"><h3>${stChip(s)}<span class="n">${L.length}</span></h3>${L.map(t=>`<div class="tc ${t.urgent&&s!=='done'?'u':''}" style="--cc:${CATC[t.cat]||'#777'}" data-open="${esc(t.id)}" ${canEdit()?'draggable="true"':''} data-id="${esc(t.id)}">${s==='done'?'<span class="stamp">READY FOR EXPORT</span>':''}${t.urgent&&s!=='done'?'<span class="urg">ทำก่อน</span>':''}<div class="ttl">${esc(t.title)}</div><div class="meta"><span class="cat">${esc(catName(t.cat))}</span>${t.due?dueHtml(t):''}${avs(t.who)}</div></div>`).join('')}</div>`}).join('')}</div>`}
+ else{body=`<div class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>งาน</th><th>สถานะ</th><th>คนทำ</th><th>ส่ง</th><th class="hm">หมวด</th></tr></thead><tbody>${T.sort(sortByDue).map(t=>`<tr data-open="${esc(t.id)}"><td><div class="t">${esc(t.title)}${t.urgent&&t.status!=='done'?' <span class="urg">ทำก่อน</span>':''}</div></td><td>${stChip(t.status)}</td><td>${esc(whoText(t.who))}</td><td>${dueHtml(t)}</td><td class="hm"><span class="cat">${esc(catName(t.cat))}</span></td></tr>`).join('')||'<tr><td colspan="5" class="empty">ไม่พบงาน</td></tr>'}</tbody></table></div>`}
  return top('งาน',filters())+body}
 
 function pTeam(){return top('ทีมและหน้าที่')+`<div class="people">${D.people.map(p=>{const my=D.tasks.filter(t=>t.who.includes(p.id)).sort((a,b)=>(a.status==='done')-(b.status==='done')||sortByDue(a,b));
@@ -332,7 +332,7 @@ function render(){if(!D)return;nav();const cur=(location.hash||'#overview').slic
 
 /* drawer */
 function drawer(id){const t=D.tasks.find(x=>x.id===id);if(!t)return;openId=id;const e=canEdit();
- $('#drawer').innerHTML=`<div class="dh"><span class="cat">${esc(catName(t.cat))}</span>${t.urgent?'<span class="urg">ด่วน</span>':''}<button class="x" data-a="close" aria-label="ปิด">×</button></div>
+ $('#drawer').innerHTML=`<div class="dh"><span class="cat">${esc(catName(t.cat))}</span>${t.urgent?'<span class="urg">ทำก่อน</span>':''}<button class="x" data-a="close" aria-label="ปิด">×</button></div>
  <div class="db"><h2>${esc(t.title)}</h2>
  <div class="props">
   <span class="k">สถานะ</span><span>${e?`<select data-f="status">${ST.map(([s,n])=>`<option value="${s}" ${t.status===s?'selected':''}>${n}</option>`).join('')}</select>`:stChip(t.status)}</span>
