@@ -201,6 +201,12 @@ dialog::backdrop{background:rgba(16,19,26,.5)}
 .tc .gtag{margin-bottom:4px;font-size:11.5px}
 .tc .meta .due,.tc .meta .cat{font-size:12.5px}
 .tc .av{width:20px;height:20px;font-size:10px}
+.meet summary{cursor:pointer;list-style:none}
+.meet summary::-webkit-details-marker{display:none}
+.meet summary h3::after{content:" +";color:var(--mute);font-weight:400}
+.meet[open] summary h3::after{content:""}
+.meet:not([open]){padding:12px 20px}
+.msrc{color:var(--mute);font-size:13.5px;margin:8px 0 0}
 .mth{display:none}
 .savebar{display:none;align-items:center;gap:8px;font-size:14px;font-weight:600;background:var(--tape);color:#10131a;border:1.5px solid #10131a;border-radius:2px;padding:4px 6px 4px 12px}
 .savebar.on{display:inline-flex}
@@ -322,11 +328,11 @@ function pTeam(){return top('ทีมและหน้าที่')+`<div cla
  <div class="sec-t" style="font-size:13.5px">งานที่รับผิดชอบ <small>${my.filter(t=>t.status!=='done').length} ชิ้นที่ยังไม่เสร็จ</small></div>
  <div class="rows">${my.map(t=>`<div class="r" data-open="${esc(t.id)}"><span class="t">${esc(t.title)}<small>${esc(stName(t.status))}</small></span>${dueHtml(t)}</div>`).join('')||'<div class="empty">ยังไม่มีงาน</div>'}</div></div>`}).join('')}</div>`}
 
-function pMeet(){return top('ประชุม')+D.meetings.slice().sort((a,b)=>a.date<b.date?1:-1).map(m=>`<div class="card meet"><div class="d">${esc(pd(m.date).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}))}</div><h3>${esc(m.title)}</h3>
- <div class="chips" style="margin-top:6px">${m.topics.map(x=>`<span class="cat">${esc(x)}</span>`).join('')}</div>
+function pMeet(){return top('ประชุม')+D.meetings.slice().sort((a,b)=>(a.date||'')<(b.date||'')?1:-1).map((m,i)=>`<details class="card meet" ${i<2?'open':''}><summary><span class="d">${m.date?esc(pd(m.date).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})):''}</span><h3>${esc(m.title)}</h3></summary>
+ ${m.src?`<p class="msrc">${esc(m.src)}</p>`:''}
  <ul>${m.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
- <div class="sec-t" style="font-size:13.5px">งานที่มาจากประชุมนี้</div><div class="chips">${m.tasks.map(id=>{const t=D.tasks.find(x=>x.id===id);return t?`<button class="chip" data-open="${esc(id)}">${esc(t.title)}</button>`:''}).join('')}</div>
- ${/^https:\/\//.test(m.link)?`<p style="margin:12px 0 0"><a href="${esc(m.link)}">เปิดเอกสารสรุปประชุมฉบับเต็ม</a></p>`:''}</div>`).join('')}
+ ${m.tasks.length?`<div class="sec-t" style="font-size:14px;border:0">งานที่มาจากประชุมนี้</div><div class="chips">${m.tasks.map(id=>{const t=D.tasks.find(x=>x.id===id);return t?`<button class="chip" data-open="${esc(id)}">${esc(t.title)}</button>`:''}).join('')}</div>`:''}
+ ${/^https:\/\//.test(m.link||'')?`<p style="margin:12px 0 0"><a href="${esc(m.link)}" target="_blank" rel="noopener">เปิดเอกสารฉบับเต็ม</a></p>`:''}</details>`).join('')}
 
 function pFiles(){const F=[];D.tasks.forEach(t=>(t.files||[]).forEach(f=>F.push({t,f})));
  return top('ผลงาน')+`<div class="sec-t">ไฟล์ผลงานที่แนบในงาน <small>${F.length} ไฟล์</small></div><div class="card rows files">${F.length?F.map(({t,f})=>`<div class="r" data-open="${esc(t.id)}">${stChip(t.status)}<span class="t">${esc(t.title)}<br><a href="${/^https:\/\//.test(f.url)?esc(f.url):'#'}" data-stop="1">${esc(f.name||f.url)}</a></span></div>`).join(''):`<div class="empty">ยังไม่มีไฟล์ผลงาน เมื่องานเสร็จหรือมีร่าง ให้เปิดงานนั้นแล้วแนบลิงก์ไฟล์ (เช่น แคนวา ไดรฟ์) ไว้ในช่อง "ไฟล์ผลงาน"</div>`}</div>`}
