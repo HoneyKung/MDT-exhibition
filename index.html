@@ -280,7 +280,7 @@ function pd(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
 function thd(s){return pd(s).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}
 function dueHtml(t){if(!t.due)return t.dueNote?`<span class="due">${esc(t.dueNote)}</span>`:'';const n=Math.round((pd(t.due)-today())/864e5);
  const c=t.status==='done'?'':n<0?'late':n<=7?'soon':'';const extra=t.status==='done'?'':n<0?` · เลย ${-n} วัน`:n<=7?` · อีก ${n} วัน`:'';
- return `<span class="due ${c}">${esc(thd(t.due))}${extra}</span>`}
+ return `<span class="due ${c}">${t.dueNote?esc(t.dueNote)+' ':''}${esc(thd(t.due))}${extra}</span>`}
 const P=id=>D.people.find(p=>p.id===id);
 const pIdx=id=>D.people.findIndex(p=>p.id===id);
 function av(id){const p=P(id);if(!p)return '';return `<span class="av" style="background:${COLORS[pIdx(id)%COLORS.length]}" title="${esc(p.name)}">${esc(p.name.slice(0,1))}</span>`}
