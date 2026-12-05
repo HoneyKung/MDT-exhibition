@@ -278,7 +278,7 @@ try{view=localStorage.getItem('view')||'board'}catch(e){}
 function today(){const d=new Date();d.setHours(0,0,0,0);return d}
 function pd(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
 function thd(s){return pd(s).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}
-function dueHtml(t){if(!t.due)return '';const n=Math.round((pd(t.due)-today())/864e5);
+function dueHtml(t){if(!t.due)return t.dueNote?`<span class="due">${esc(t.dueNote)}</span>`:'';const n=Math.round((pd(t.due)-today())/864e5);
  const c=t.status==='done'?'':n<0?'late':n<=7?'soon':'';const extra=t.status==='done'?'':n<0?` · เลย ${-n} วัน`:n<=7?` · อีก ${n} วัน`:'';
  return `<span class="due ${c}">${esc(thd(t.due))}${extra}</span>`}
 const P=id=>D.people.find(p=>p.id===id);
@@ -351,7 +351,7 @@ function drawer(id){const t=D.tasks.find(x=>x.id===id);if(!t)return;openId=id;co
  <div class="props">
   <span class="k">สถานะ</span><span>${e?`<select data-f="status">${ST.map(([s,n])=>`<option value="${s}" ${t.status===s?'selected':''}>${n}</option>`).join('')}</select>`:stChip(t.status)}</span>
   <span class="k">คนทำ</span><span class="who">${e?D.people.map(p=>`<button data-who="${p.id}" class="${t.who.includes(p.id)?'on':''}">${av(p.id)}${esc(p.name)}</button>`).join(''):t.who.map(i=>`<span>${av(i)}${esc(P(i)?.name)}</span>`).join('')}</span>
-  <span class="k">กำหนดส่ง</span><span>${e?`<input type="date" data-f="due" value="${esc(t.due||'')}">`:dueHtml(t)}</span>
+  <span class="k">กำหนดส่ง</span><span>${e?`<input type="date" data-f="due" value="${esc(t.due||'')}"> <input data-f="dueNote" placeholder="หรือพิมพ์ เช่น ภายในสัปดาห์หน้า" value="${esc(t.dueNote||'')}">`:dueHtml(t)}</span>
   ${t.spec?`<span class="k">ขนาด</span><span>${esc(t.spec)}</span>`:''}
   <span class="k">เป็นงานของ</span><span>${t.scope==='central'?'งานกลาง ทำร่วมกับ MDA และ MMD':'งานของ MDT'}</span>
   <span class="k">ที่มา</span><span>${esc(t.from||'-')}</span>

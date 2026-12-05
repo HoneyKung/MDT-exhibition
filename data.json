@@ -98,7 +98,8 @@
         "mdt-07"
       ],
       "files": [],
-      "scope": "mdt"
+      "scope": "mdt",
+      "dueNote": "ภายในสัปดาห์หน้า (นับจาก 1 ธ.ค.)"
     },
     {
       "id": "ART-26",
@@ -225,7 +226,8 @@
       ],
       "files": [],
       "scope": "mdt",
-      "urgent": true
+      "urgent": true,
+      "dueNote": "ภายในสัปดาห์หน้า (นับจาก 1 ธ.ค.)"
     },
     {
       "id": "ART-06",
