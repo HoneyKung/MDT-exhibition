@@ -5,7 +5,7 @@
     "eventStart": "2027-05-25",
     "eventEnd": "2027-05-30",
     "venue": "หอศิลป์ (BACC)",
-    "updated": "2026-12-04"
+    "updated": "2026-12-05"
   },
   "people": [
     {
@@ -115,13 +115,26 @@
         "frame"
       ],
       "due": "2027-01-15",
-      "status": "todo",
+      "status": "doing",
       "desc": "โลโก้ของธีม MDT (EXCEED) ตารางชิ้นงานในแคนวา MDT ให้ส่งไฟล์ 15 ม.ค. คนละตัวกับโลโก้ธีมกลางที่ MDA ทำ หน้า Logo ในแคนวา MDT ยังว่างอยู่ อาจารย์หนิงฝากให้สรุปโลโก้และ Character Design ให้จบภายในสัปดาห์หน้า (นับจากประชุม 1 ธ.ค.) เพื่อให้ฝ่ายอื่นทำงานต่อได้",
       "from": "แคนวา MDT · ตารางชิ้นงาน · ประชุม 1 ธ.ค.",
       "refs": [
         "mdt-07"
       ],
-      "files": [],
+      "files": [
+        {
+          "name": "ร่างโลโก้ 1 (พื้นขาว)",
+          "url": "https://honeykung.github.io/MDT-exhibition/img/progress/logo-1.webp"
+        },
+        {
+          "name": "ร่างโลโก้ 2 (พื้นน้ำเงิน)",
+          "url": "https://honeykung.github.io/MDT-exhibition/img/progress/logo-2.webp"
+        },
+        {
+          "name": "ร่างโลโก้ 3 (พื้นดำ)",
+          "url": "https://honeykung.github.io/MDT-exhibition/img/progress/logo-3.webp"
+        }
+      ],
       "links": [
         [
           "ref โลโก้ (Facebook)",
@@ -141,7 +154,7 @@
       ],
       "due": "",
       "urgent": true,
-      "status": "todo",
+      "status": "doing",
       "desc": "พองาน \"ออกแบบและย่อตัวละคร MDT ให้เสร็จ\" เสร็จแล้ว ส่งไฟล์หรือลิงก์แคนวาให้คนวาดตัวละครกลาง ส่งแล้วกดเป็นเสร็จ",
       "from": "สรุปประชุม 30 พ.ย.",
       "refs": [
@@ -218,14 +231,19 @@
         "new"
       ],
       "due": "",
-      "status": "todo",
+      "status": "doing",
       "desc": "ออกแบบตัวละคร MDT ให้เสร็จ แล้วทำเวอร์ชันย่อตัวลง เพื่อส่งให้คนวาดตัวละครกลางเอาไปวาดให้ลายเส้น 3 สาขาเป็นแบบเดียวกัน อาจารย์หนิงฝากให้สรุปโลโก้และ Character Design ให้จบภายในสัปดาห์หน้า (นับจากประชุม 1 ธ.ค.) เพื่อให้ฝ่ายอื่นทำงานต่อได้",
       "from": "ประชุม 4 ธ.ค. · ประชุม 1 ธ.ค.",
       "refs": [
         "mdt-09",
         "mdt-10"
       ],
-      "files": [],
+      "files": [
+        {
+          "name": "ร่างตัวละคร MDT",
+          "url": "https://honeykung.github.io/MDT-exhibition/img/progress/char-1.webp"
+        }
+      ],
       "scope": "mdt",
       "urgent": true,
       "dueNote": "ภายในสัปดาห์หน้า (นับจาก 1 ธ.ค.)"

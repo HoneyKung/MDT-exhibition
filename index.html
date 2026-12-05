@@ -162,6 +162,9 @@ select.f{border:1.5px solid var(--line);background:var(--panel);border-radius:2p
 .refs img{display:block;width:140px;aspect-ratio:16/9;object-fit:cover}
 .flist a{display:block;padding:6px 0;border-top:1.5px solid var(--soft);word-break:break-all}
 .flist a:first-child{border-top:0}
+.flist .fimg{display:inline-block;width:31%;margin:0 2% 8px 0;padding:0;border:1px solid var(--rule);background:none;cursor:zoom-in;vertical-align:top;color:inherit;font:inherit;text-align:left}
+.flist .fimg img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.flist .fimg span{display:block;font-size:12px;padding:3px 5px}
 .addf{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .addf input{flex:1;min-width:120px;background:var(--bg);border:1.5px solid var(--line);border-radius:2px;padding:6px 8px}
 textarea.note{width:100%;min-height:80px;background:var(--bg);border:1.5px solid var(--line);border-radius:2px;padding:8px 10px;resize:vertical}
@@ -359,7 +362,7 @@ function drawer(id){const t=D.tasks.find(x=>x.id===id);if(!t)return;openId=id;co
  <div class="blk"><h4>ต้องทำอะไร</h4><p>${esc(t.desc)}</p></div>
  ${t.refs&&t.refs.length?`<div class="blk"><h4>ภาพ ref</h4><div class="refs">${t.refs.map(f=>`<button data-img="img/${esc(f)}.jpg" data-cap="${esc(t.title)}"><img src="img/${esc(f)}.jpg" alt="" loading="lazy"></button>`).join('')}</div></div>`:''}
  ${t.links&&t.links.length?`<div class="blk"><h4>ลิงก์ ref (จากตารางชิ้นงาน แคนวา MDT)</h4><div class="flist">${t.links.map(([n,u])=>/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:'').join('')}</div></div>`:''}
- <div class="blk"><h4>ไฟล์ผลงาน</h4><div class="flist">${(t.files||[]).map(f=>`<a href="${/^https:\/\//.test(f.url)?esc(f.url):'#'}">${esc(f.name||f.url)}</a>`).join('')||'<span style="color:var(--mute)">ยังไม่มี</span>'}</div>
+ <div class="blk"><h4>ไฟล์ผลงาน</h4><div class="flist">${(t.files||[]).map(f=>/^https:\/\/.+\.(webp|png|jpe?g)$/i.test(f.url)?`<button class="fimg" data-img="${esc(f.url)}" data-cap="${esc(f.name||'')}"><img src="${esc(f.url)}" alt="${esc(f.name||'')}" loading="lazy"><span>${esc(f.name||'')}</span></button>`:`<a href="${/^https:\/\//.test(f.url)?esc(f.url):'#'}">${esc(f.name||f.url)}</a>`).join('')||'<span style="color:var(--mute)">ยังไม่มี</span>'}</div>
  ${e?`<div class="addf"><input id="fname" placeholder="ชื่อไฟล์"><input id="furl" placeholder="ลิงก์ https://"><button class="btn" data-a="addfile">แนบ</button></div>`:''}</div>
  <div class="blk"><h4>โน้ต</h4>${e?`<textarea class="note" data-f="note" placeholder="เช่น ส่งร่างแล้ว รอนามิตรวจ">${esc(t.note||'')}</textarea>`:`<p>${esc(t.note||'-')}</p>`}</div>
  </div>`;
