@@ -5,7 +5,7 @@
     "eventStart": "2027-05-25",
     "eventEnd": "2027-05-30",
     "venue": "หอศิลป์ (BACC)",
-    "updated": "2026-12-05"
+    "updated": "2026-12-06"
   },
   "people": [
     {
@@ -133,6 +133,10 @@
         {
           "name": "ร่างโลโก้ 3 (พื้นดำ)",
           "url": "https://honeykung.github.io/MDT-exhibition/img/progress/logo-3.webp"
+        },
+        {
+          "name": "แคนวา MDT หน้า Logo (6 ธ.ค.)",
+          "url": "https://honeykung.github.io/MDT-exhibition/img/progress/canva-logo-20261206.webp"
         }
       ],
       "links": [
@@ -242,6 +246,10 @@
         {
           "name": "ร่างตัวละคร MDT",
           "url": "https://honeykung.github.io/MDT-exhibition/img/progress/char-1.webp"
+        },
+        {
+          "name": "แคนวา MDT หน้า Character (6 ธ.ค.)",
+          "url": "https://honeykung.github.io/MDT-exhibition/img/progress/canva-character-20261206.webp"
         }
       ],
       "scope": "mdt",
