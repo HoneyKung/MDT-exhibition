@@ -5,7 +5,7 @@
     "eventStart": "2027-05-25",
     "eventEnd": "2027-05-30",
     "venue": "หอศิลป์ (BACC)",
-    "updated": "2026-12-08"
+    "updated": "2026-12-09"
   },
   "people": [
     {
@@ -145,6 +145,10 @@
         {
           "name": "แคนวา MDT หน้า Logo (8 ธ.ค.)",
           "url": "https://honeykung.github.io/MDT-exhibition/img/progress/canva-logo-20261208.webp"
+        },
+        {
+          "name": "แคนวา MDT หน้า Logo (9 ธ.ค.)",
+          "url": "https://honeykung.github.io/MDT-exhibition/img/progress/canva-logo-20261209.webp"
         }
       ],
       "links": [
