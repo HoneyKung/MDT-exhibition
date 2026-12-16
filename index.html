@@ -288,7 +288,7 @@ const P=id=>D.people.find(p=>p.id===id);
 const pIdx=id=>D.people.findIndex(p=>p.id===id);
 function av(id){const p=P(id);if(!p)return '';return `<span class="av" style="background:${COLORS[pIdx(id)%COLORS.length]}" title="${esc(p.name)}">${esc(p.name.slice(0,1))}</span>`}
 function avs(ids){if(ids.length===D.people.length)return '<span class="cat">ทั้งทีม</span>';return `<span class="avs">${ids.map(av).join('')}</span>`}
-const whoText=ids=>ids.length===D.people.length?'ทั้งทีม':ids.map(i=>P(i)?.name).join(' · ');
+const whoText=ids=>!ids.length?'ยังไม่ทราบ':ids.length===D.people.length?'ทั้งทีม':ids.map(i=>P(i)?.name).join(' · ');
 const catName=id=>D.categories.find(c=>c.id===id)?.name||'';
 const stName=s=>ST.find(x=>x[0]===s)?.[1]||s;
 const scopeTag=t=>t.scope==='central'?'<span class="gtag">งานกลาง</span>':'';
